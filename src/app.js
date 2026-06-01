@@ -15,7 +15,7 @@ app.use(morgan('combined')); // Logs más detallados
 
 // Health Check Endpoint
 app.get('/health', (req, res) => {
-    console.log('🏥 [Health Check] Endpoint solicitado');
+    console.log('[Health Check] Endpoint solicitado');
     res.status(200).json({
         success: true,
         message: 'API está funcionando correctamente',
@@ -28,7 +28,7 @@ app.use('/api/egresados', egresadosRoutes);
 
 // 404 Handler
 app.use((req, res) => {
-    console.warn(`⚠️  [404] Ruta no encontrada: ${req.method} ${req.path}`);
+    console.warn(`[404] Ruta no encontrada: ${req.method} ${req.path}`);
     res.status(404).json({
         success: false,
         message: `Ruta no encontrada: ${req.method} ${req.path}`
@@ -37,7 +37,7 @@ app.use((req, res) => {
 
 // Error Handler Global
 app.use((err, req, res, next) => {
-    console.error('❌ [Error Global]:', err.message);
+    console.error('[Error Global]:', err.message);
     console.error('   - Stack:', err.stack);
     res.status(500).json({
         success: false,
